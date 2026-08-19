@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b1026">
+<title>七夕 · 致我最爱的你</title>
+<style>
+  :root {
+    --night-1: #0b1026;
+    --night-2: #1b1f4b;
+    --night-3: #3a2d6e;
+    --gold: #f5d78e;
+    --gold-deep: #d9a441;
+    --ink: #5b4636;
+    --paper: #fbf3e0;
+    --paper-edge: #e8d9b8;
+    --rose: #ff9db1;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", serif;
+    color: #fff;
+    overflow-x: hidden;
+    background: linear-gradient(180deg, var(--night-1) 0%, var(--night-2) 45%, var(--night-3) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* ===== 星空 ===== */
+  #sky { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: twinkle var(--dur, 3s) ease-in-out infinite alternate;
+    opacity: var(--o, .8);
+  }
+  @keyframes twinkle {
+    from { opacity: calc(var(--o, .8) * .25); transform: scale(.8); }
+    to   { opacity: var(--o, .8); transform: scale(1.15); }
+  }
+  .shooting {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 6px 2px rgba(255,255,255,.7);
+    animation: shoot 6s linear infinite;
+    opacity: 0;
+  }
+  @keyframes shoot {
+    0%   { transform: translate3d(0,0,0) rotate(35deg); opacity: 0; }
+    3%   { opacity: 1; }
+    9%   { transform: translate3d(-46vw, 32vw, 0) rotate(35deg); opacity: 0; }
+    100% { transform: translate3d(-46vw, 32vw, 0) rotate(35deg); opacity: 0; }
+  }
+
+  /* ===== 银河 ===== */
+  .milkyway {
+    position: fixed;
+    left: -20%; right: -20%; top: 12%;
+    height: 34%;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 40% 50% at 30% 50%, rgba(255,255,255,.10), transparent 70%),
+      radial-gradient(ellipse 35% 45% at 55% 60%, rgba(255,255,255,.07), transparent 70%),
+      radial-gradient(ellipse 45% 55% at 75% 40%, rgba(255,255,255,.09), transparent 70%);
+    filter: blur(2px);
+    opacity: .8;
+    pointer-events: none;
+  }
+
+  /* ===== 月亮 ===== */
+  .moon {
+    position: fixed;
+    top: 7%; right: 10%;
+    width: 74px; height: 74px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 35%, #fffbe8, #ffe9a8 55%, #f3cf7a);
+    box-shadow: 0 0 40px 12px rgba(255, 233, 168, .35), 0 0 90px 30px rgba(255, 233, 168, .12);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .moon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 60% 55%, rgba(180,150,90,.28) 0 7%, transparent 8%),
+      radial-gradient(circle at 38% 68%, rgba(180,150,90,.22) 0 5%, transparent 6%),
+      radial-gradient(circle at 70% 30%, rgba(180,150,90,.18) 0 4%, transparent 5%);
+  }
+
+  /* ===== 页面主体 ===== */
+  .page { position: relative; z-index: 2; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 96px 18px 60px; }
+
+  .kicker {
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    opacity: .9;
+    margin-bottom: 10px;
+    text-shadow: 0 0 12px rgba(245,215,142,.6);
+  }
+  h1 {
+    font-size: 30px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    color: #fff;
+    text-shadow: 0 0 18px rgba(255,255,255,.45);
+    margin-bottom: 6px;
+  }
+  .subtitle { font-size: 14px; color: rgba(255,255,255,.72); letter-spacing: 3px; margin-bottom: 46px; }
+  .divider { width: 72px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin-bottom: 46px; }
+
+  /* ===== 信封 ===== */
+  .envelope-wrap { display: flex; flex-direction: column; align-items: center; }
+  .envelope {
+    position: relative;
+    width: min(300px, 78vw);
+    aspect-ratio: 8 / 5;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform .8s cubic-bezier(.2,.8,.25,1);
+  }
+  .env-body {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #f7c873, #e2a13f);
+    border-radius: 10px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.45);
+  }
+  .env-body::after {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: 10px;
+    background: linear-gradient(120deg, rgba(255,255,255,.25), transparent 40%);
+  }
+  .env-flap {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 55%;
+    background: linear-gradient(180deg, #f9d78f, #e8ac4e);
+    clip-path: polygon(0 0, 100% 0, 50% 92%);
+    transform-origin: top;
+    transition: transform .9s cubic-bezier(.4,0,.2,1) .15s;
+    z-index: 3;
+    border-radius: 10px 10px 0 0;
+  }
+  .env-letter {
+    position: absolute;
+    left: 6%; right: 6%; top: 8%; bottom: 10%;
+    background: var(--paper);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    transition: transform .9s cubic-bezier(.2,.8,.25,1) .35s;
+    z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; color: var(--ink); letter-spacing: 2px;
+  }
+  .env-seal {
+    position: absolute;
+    left: 50%; top: 42%;
+    transform: translate(-50%, -50%);
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #ffb3c1, #e05d7a 70%);
+    box-shadow: 0 4px 14px rgba(180,40,70,.5), inset 0 0 0 3px rgba(255,255,255,.35);
+    z-index: 4;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: #fff;
+    transition: opacity .3s;
+  }
+  .envelope.open .env-flap { transform: rotateX(180deg); }
+  .envelope.open .env-letter { transform: translateY(-42%); }
+  .envelope.open .env-seal { opacity: 0; pointer-events: none; }
+
+  .hint { margin-top: 18px; font-size: 13px; letter-spacing: 2px; color: rgba(255,255,255,.65); animation: breathe 2.4s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+
+  /* ===== 信纸 ===== */
+  .letter {
+    display: none;
+    width: min(560px, 92vw);
+    background: linear-gradient(180deg, #fdf6e6, #f8ecd2);
+    color: var(--ink);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.5), inset 0 0 60px rgba(214,180,120,.25);
+    padding: 40px 26px 34px;
+    position: relative;
+    animation: letterIn 1.1s cubic-bezier(.2,.8,.25,1) both;
+  }
+  @keyframes letterIn {
+    from { opacity: 0; transform: translateY(46px) scale(.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .letter::before {
+    content: "七夕 · 星河璀璨";
+    position: absolute;
+    top: 16px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: rgba(217,164,65,.75);
+  }
+  .letter::after {
+    content: "";
+    position: absolute;
+    left: 14px; right: 14px; bottom: 12px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(217,164,65,.5), transparent);
+  }
+  .letter .salute { font-size: 18px; margin-bottom: 18px; text-align: center; letter-spacing: 3px; }
+  .letter p { line-height: 2.15; font-size: 16.5px; margin-bottom: 14px; text-indent: 2em; }
+  .letter p.noindent { text-indent: 0; }
+  .letter .verse { text-align: center; text-indent: 0; line-height: 2.3; }
+  .letter .fade { opacity: 0; transform: translateY(12px); animation: fadeUp .8s ease forwards; }
+  .letter .fade:nth-child(1) { animation-delay: .1s; }
+  .letter .fade:nth-child(2) { animation-delay: .5s; }
+  .letter .fade:nth-child(3) { animation-delay: .9s; }
+  .letter .fade:nth-child(4) { animation-delay: 1.3s; }
+  .letter .fade:nth-child(5) { animation-delay: 1.7s; }
+  .letter .fade:nth-child(6) { animation-delay: 2.1s; }
+  .letter .fade:nth-child(7) { animation-delay: 2.5s; }
+  .letter .fade:nth-child(8) { animation-delay: 2.9s; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+  .sign { text-align: right; margin-top: 22px; font-size: 17px; line-height: 2; }
+  .sign .name { font-size: 21px; letter-spacing: 4px; color: #b33a5b; }
+
+  /* ===== 装饰心 & 落款 ===== */
+  .hearts { margin-top: 40px; font-size: 22px; letter-spacing: 14px; text-align: center; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+
+  .footer-note { margin-top: 18px; font-size: 12px; color: rgba(255,255,255,.45); letter-spacing: 2px; text-align: center; }
+
+  .tip {
+    margin-top: 26px;
+    font-size: 12px;
+    color: rgba(255,255,255,.5);
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  @media (max-width: 380px) {
+    h1 { font-size: 26px; }
+    .letter { padding: 36px 20px 30px; }
+    .letter p { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="sky"></div>
+<div class="milkyway"></div>
+<div class="moon"></div>
+
+<div class="page">
+  <div class="kicker">七 夕 · QIXI</div>
+  <h1>致我最爱的你</h1>
+  <div class="subtitle">星河为证 · 此情不渝</div>
+  <div class="divider"></div>
+
+  <!-- 信封 -->
+  <div class="envelope-wrap" id="envelopeWrap">
+    <div class="envelope" id="envelope">
+      <div class="env-letter">见字如面 💌</div>
+      <div class="env-body"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">❤</div>
+    </div>
+    <div class="hint">轻触信封，开启我的心意</div>
+  </div>
+
+  <!-- 信纸 -->
+  <div class="letter" id="letter">
+    <div class="salute fade">致我最爱的你：</div>
+    <p class="noindent fade">见字如面，展信欢颜。</p>
+    <p class="fade">我这一生所求甚多，求樽中酒满，求良夜尽欢，求琼燕复又还，一轮皓月照得旧友不散。可这世间字短情长，我的片语春风，吹不到你的北岸。</p>
+    <p class="fade">可后来我才明白，相思不必止步于万重山。从遇见你的那一刻，天高地远亦可攀。不求人间苦慢，只愿与你共度这漫漫时光。</p>
+    <p class="verse fade">七夕将至，星河璀璨，<br>愿卿平安，更愿卿常伴。</p>
+    <div class="sign fade">
+      爱你的，<span class="name">龙</span><br>
+      2026 年七夕
+    </div>
+  </div>
+
+  <div class="hearts">❤ 愿卿平安 ❤</div>
+  <div class="footer-note">—— 星河璀璨 · 此情常伴 ——</div>
+  <div class="tip">长按页面可保存，或分享给最爱的人</div>
+</div>
+
+<script>
+  // ===== 星空 =====
+  (function () {
+    var sky = document.getElementById('sky');
+    var i, star;
+    for (i = 0; i < 130; i++) {
+      star = document.createElement('div');
+      star.className = 'star';
+      var s = (Math.random() * 2.2 + 0.6).toFixed(1);
+      star.style.width = s + 'px';
+      star.style.height = s + 'px';
+      star.style.left = (Math.random() * 100) + '%';
+      star.style.top = (Math.random() * 100) + '%';
+      star.style.setProperty('--o', (Math.random() * 0.6 + 0.4).toFixed(2));
+      star.style.setProperty('--dur', (Math.random() * 3 + 1.8).toFixed(1) + 's');
+      star.style.animationDelay = (Math.random() * 3).toFixed(1) + 's';
+      sky.appendChild(star);
+    }
+    for (i = 0; i < 4; i++) {
+      star = document.createElement('div');
+      star.className = 'shooting';
+      star.style.top = (Math.random() * 45) + '%';
+      star.style.animationDelay = (Math.random() * 6).toFixed(1) + 's';
+      sky.appendChild(star);
+    }
+  })();
+
+  // ===== 信封打开 =====
+  var envelope = document.getElementById('envelope');
+  var letter = document.getElementById('letter');
+  var wrap = document.getElementById('envelopeWrap');
+  var opened = false;
+
+  envelope.addEventListener('click', function () {
+    if (opened) return;
+    opened = true;
+    envelope.classList.add('open');
+    setTimeout(function () {
+      wrap.style.display = 'none';
+      letter.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 950);
+  });
+
+  // 自动播放星轨滚动提示（无操作）
+  setTimeout(function () {
+    var hint = document.querySelector('.hint');
+    if (hint) hint.textContent = '再轻触一次信封 ❤';
+  }, 6000);
+</script>
+</body>
+</html>
